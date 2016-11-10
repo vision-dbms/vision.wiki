@@ -8,16 +8,17 @@ A Product Mapped index running out of cartesian space needs to be converting the
 
 ```
 --> Running out of Cartesian Space For:
-[ 77:    842]  Time Series                  176,909,428
-   Rows:                                      1,128,715
-   Columns:                                       1,901
-   Elements:                                 37,058,058
+[  8:    557]  Time Series                  312,472,020
+   Rows:                                        535,002
+   Columns:                                       3,198
+   Elements:                                 58,526,198
    Indexing Type: Product Mapped
-   Cartesian Space Size:                  2,145,687,215
-   Percent Full:                                      2%
-   -- If converted to Partition Mapped: 
-      Map Size:                             148,232,272
-   Map Size:                                 19,618,564
+   Cartesian Space Size:                  1,710,936,396
+   Percent Full:                                      3%
+   -- If converted to Partition Mapped:
+      Map Size:                             234,104,832
+   Map Size:                                  5,346,076
+-------------------------------------------------------
 ```
 
 The limit for cartesian space size on a Product Mapped index is 2,147,483,648 (2 ** 31).  The cartesian space above is 2,145,687,215; this is 0.08% from the limit; any small increase in the cartesian space limit will be exceeded.  This property will need to be converted.  The following example code will change the mapping type and verify that the resultant structure is realized correctly:
@@ -39,7 +40,7 @@ The limit for cartesian space size on a Product Mapped index is 2,147,483,648 (2
   pop asObject rcleanStoreAndDictionary;
 
   newLine print;
-  "Exaimine results: " printNL;
+  "Examine results: " printNL;
   pop analyzeIndexedListMap: FALSE;
 
 ] value;
@@ -68,7 +69,7 @@ Exaimine starting point:
 Doing conversion...
 verifying resultant structures...
 
-Exaimine results:
+Examine results:
 [  8:    557]  Time Series                  573,985,880
    Rows:                                        555,431
    Columns:                                       3,401
@@ -88,6 +89,10 @@ Exaimine results:
 ```
 
 ## Caveats
+
+### Missing code
+
+Getting a Selector Not Found for `__setIndexingTypeToPartitionMapped`, `AdminTools displayMemoryStats` or `AdminTools displayWorrisomeIndexes`?  If you have `TomorrowsEmergency.vis` that contains all of the code you need.
 
 ### Memory Usage
 
