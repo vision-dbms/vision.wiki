@@ -1,4 +1,4 @@
-# Cartesian Space Exceeded
+# [[Cartesian Space Exceeded|cartesian-space-exceeded-errors]]
 
 From `TomorrowsEmergency.vis`:
 
@@ -35,4 +35,4 @@ From `TomorrowsEmergency.vis`:
 *    rtLINK_Append: Reference Out of Order: O=-2147483177, RL=2147482216
 ```
 
-More information about 
+More information about [[Cartesian Space Exceeded problems|cartesian-space-exceeded-errors]]
