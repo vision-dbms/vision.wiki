@@ -1,4 +1,4 @@
-# h1. Cartesian Space Exceeded
+# Cartesian Space Exceeded
 
 From `TomorrowsEmergency.vis`:
 
@@ -16,7 +16,7 @@ From `TomorrowsEmergency.vis`:
    Map Size:                                 19,618,564
 ```
 
-# h2. Other symptomatic error messages
+## Other symptomatic error messages
 
 ```
 ***** 21F81870.85AF4426.00000000 Tue Oct  6 04:14:38 2015 vadmin [10148 10148 1067 1067]
