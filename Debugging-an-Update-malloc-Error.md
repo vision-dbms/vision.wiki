@@ -46,8 +46,46 @@ bigContainers do: [
   ] .
   total: [ containerSize ] . printWithCommasNL: 20;
 ```
-
 _**TIP:** In large databases you may want to do this query only on the object spaces that you know are impacted by the load.  Iterating through each object spaces containerList can take a very long time and use memory in a session that won't be reclaimed_
+
+Which looks like:
+```
+7      2073  1      Double   599384068  309834          32       3
+10      300  1     Pointer   431030356  346407          32       3
+7      2062  1     Pointer   322948304  309833          32       3
+10    12817  1      Double   179353108  346411          32       3
+7      2060  1    Property   139319916  309831          32      13
+10    11997  1     Pointer   102939952  345912          32       3
+10    12027  1        List   102914580  345918          32       3
+10     2780  1     Pointer    98961276  345311          32       3
+10     2794  1     Pointer    98961276  344594          32       3
+10     2464  1     Pointer    62721356  346409          32       3
+    2,138,534,192.00
+
+V> AdminTools displayMemoryStats;
+V> ?g
+  Current allocation level:      3,353,062,696
+  Session maximum:               3,874,077,748
+  Heap limit:                   10,240,000,000
+  Total size of mapped segments683,359,575,500
+```
+
+The top 10 segments account for 2.1GB of the 3.8GB needed to run this update.  But what are they?
+
+## Which business objects do the containers belong to?
+
+This query can quickly show you 
+
+```
+bigContainers first: 3 . iterate: [ 
+  "=" fill: 60 . printNL; 
+  "Container: " print;
+  ^self displayContainerInfo;
+  newLine print;
+  ^self displayLocalVisionReferents;
+  newLine print;
+];
+```
 
 # Memory Usage Nuances
 
