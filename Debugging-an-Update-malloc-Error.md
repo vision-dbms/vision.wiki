@@ -74,7 +74,7 @@ The top 10 segments account for 2.1GB of the 3.8GB needed to run this update.  B
 
 ## Which business objects do the containers belong to?
 
-This query can quickly show you 
+This query will give you tips as to what properties the biggest containers belong to:
 
 ```
 bigContainers first: 4 . iterate: [ 
