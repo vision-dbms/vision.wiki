@@ -49,3 +49,46 @@ bigContainers do: [
 
 _**TIP:** In large databases you may want to do this query only on the object spaces that you know are impacted by the load.  Iterating through each object spaces containerList can take a very long time and use memory in a session that won't be reclaimed_
 
+# Memory Usage Nuances
+
+## Container Table Traversal
+
+Container Table traversal uses up memory that can't be reclaimed by a session.  This query demonstrates this phenomenon effectively:
+
+```
+"Before:" printNL;
+AdminTools displayMemoryStats;
+
+AdminTools objectSpaceList iterate: [ containerList ];
+
+newLine print;
+"After Traversal:" printNL;
+AdminTools displayMemoryStats;
+
+Utility collectSessionGarbage;
+
+newLine print;
+"After collectSessionGarbage:" printNL;
+AdminTools displayMemoryStats;
+```
+
+You can see that the 83MB used by the traversal can't be reclaimed by a `collectSessionGarbage`:
+```
+Before:
+  Current allocation level:          2,645,104
+  Session maximum:                   2,663,384
+  Heap limit:                    2,684,354,560
+  Total size of mapped segments     18,833,024
+
+After Traversal:
+  Current allocation level:         83,310,008
+  Session maximum:                 118,069,376
+  Heap limit:                    2,684,354,560
+  Total size of mapped segments683,359,575,500
+
+After collectSessionGarbage:
+  Current allocation level:         83,312,008
+  Session maximum:                 118,071,376
+  Heap limit:                    2,684,354,560
+  Total size of mapped segments683,359,575,500
+```
