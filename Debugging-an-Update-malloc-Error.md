@@ -161,6 +161,7 @@ TimeSeries LStore profile:
     Number needing alignment:                           18
     Number of transitions:                          154030
 ```
+The `_totalMarketValue`, `_shares` and  `holdingsSeries` taking up most of the memory from a holdings load is pretty much what one would expect.  But an update was unexpectedly using too much memory these techniques would be the exact techniques would use to begin to figure out why.
 
 # Memory Usage Nuances
 
@@ -204,4 +205,34 @@ After collectSessionGarbage:
   Session maximum:                 118,071,376
   Heap limit:                    2,684,354,560
   Total size of mapped segments683,359,575,500
+```
+
+## Entity Creation memory spikes
+
+Often there are many large properties off of key Entities such as `Security` or `Account`.  Creating a single entity here can often take much more memory than one might expect:
+
+```
+"Before:" printNL;
+AdminTools displayMemoryStats;
+
+Security createInstance
+
+newLine print;
+"After:" printNL;
+AdminTools displayMemoryStats;
+```
+
+Creating a single security instance takes 500MB of memory
+```
+Before:
+  Current allocation level:          2,641,712
+  Session maximum:                   2,659,968
+  Heap limit:                    2,684,354,560
+  Total size of mapped segments     18,833,024
+
+After:
+  Current allocation level:        482,271,800
+  Session maximum:                 482,273,068
+  Heap limit:                    2,684,354,560
+  Total size of mapped segments    784,757,728
 ```
