@@ -77,7 +77,7 @@ The top 10 segments account for 2.1GB of the 3.8GB needed to run this update.  B
 This query can quickly show you 
 
 ```
-bigContainers first: 3 . iterate: [ 
+bigContainers first: 4 . iterate: [ 
   "=" fill: 60 . printNL; 
   "Container: " print;
   ^self displayContainerInfo;
@@ -85,6 +85,81 @@ bigContainers first: 3 . iterate: [
   ^self displayLocalVisionReferents;
   newLine print;
 ];
+```
+
+```
+============================================================
+Container: 7      2073  1      Double   599384068  309834          32       3
+
+ConstituentData [  7:   2089] '_shares'
+TimeSeries ID: [  7:   2063]
+Number of TimeSeries in Store:   7619556
+Number of TimePoints in Store:      5276
+TimeSeries LStore profile:
+  LStore ID: [  7:   2061]
+  Number of Lists in Store:   7619556
+  LStore Content profile:
+    Vector ID: [  7:   2060]
+    Number of elements:                           80737066
+    Number of usegments:                                 2
+    Number needing alignment:                            0
+    Number of transitions:                        11609984
+
+
+============================================================
+Container: 10      300  1     Pointer   431030356  346407          32       3
+
+Account [ 10:    955] 'holdingsSeries'
+TimeSeries ID: [ 10:    303]
+Number of TimeSeries in Store:     54352
+Number of TimePoints in Store:      5319
+TimeSeries LStore profile:
+  LStore ID: [ 10:    302]
+  Number of Lists in Store:     54352
+  LStore Content profile:
+    Vector ID: [ 10:     25]
+    Number of elements:                          107757579
+    Number of usegments:                                 5
+    Number needing alignment:                            0
+    Number of transitions:                          345859
+
+
+============================================================
+Container: 7      2062  1     Pointer   322948304  309833          32       3
+
+ConstituentData [  7:   2089] '_shares'
+TimeSeries ID: [  7:   2063]
+Number of TimeSeries in Store:   7619556
+Number of TimePoints in Store:      5276
+TimeSeries LStore profile:
+  LStore ID: [  7:   2061]
+  Number of Lists in Store:   7619556
+  LStore Content profile:
+    Vector ID: [  7:   2060]
+    Number of elements:                           80737066
+    Number of usegments:                                 2
+    Number needing alignment:                            0
+    Number of transitions:                        11609984
+
+
+============================================================
+Container: 10    12817  1      Double   179353108  346411          32       3
+
+Account [ 10:    955] '_totalMarketValue'
+TimeSeries ID: [ 10:    650]
+Number of TimeSeries in Store:     54352
+Number of TimePoints in Store:      5318
+Size of Cartesian Space:       289043936
+Number of MapTransitions:          69671
+TimeSeries LStore profile:
+  LStore ID: [ 10:    648]
+  Number of Lists in Store:     54352
+  LStore Content profile:
+    Vector ID: [ 10:    647]
+    Number of elements:                          107703574
+    Number of usegments:                                20
+    Number needing alignment:                           18
+    Number of transitions:                          154030
 ```
 
 # Memory Usage Nuances
