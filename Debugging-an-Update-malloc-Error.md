@@ -186,25 +186,24 @@ newLine print;
 AdminTools displayMemoryStats;
 ```
 
-You can see that the 83MB used by the traversal can't be reclaimed by a `collectSessionGarbage`:
+You can see that the 427MB used by the traversal can't be reclaimed by a `collectSessionGarbage`:
 ```
-Before:
-  Current allocation level:          2,645,104
-  Session maximum:                   2,663,384
-  Heap limit:                    2,684,354,560
-  Total size of mapped segments     18,833,024
+  Current allocation level:         80,892,443
+  Session maximum:                  80,906,379
+  Heap limit:                   10,240,000,000
+  Total size of mapped segments    340,008,248
 
 After Traversal:
-  Current allocation level:         83,310,008
-  Session maximum:                 118,069,376
-  Heap limit:                    2,684,354,560
-  Total size of mapped segments683,359,575,500
+  Current allocation level:        427,029,603
+  Session maximum:                 471,514,023
+  Heap limit:                   10,240,000,000
+  Total size of mapped segments356,799,206,488
 
 After collectSessionGarbage:
-  Current allocation level:         83,312,008
-  Session maximum:                 118,071,376
-  Heap limit:                    2,684,354,560
-  Total size of mapped segments683,359,575,500
+  Current allocation level:        427,029,603
+  Session maximum:                 471,514,023
+  Heap limit:                   10,240,000,000
+  Total size of mapped segments356,825,094,992
 ```
 
 ## Entity Creation memory spikes
