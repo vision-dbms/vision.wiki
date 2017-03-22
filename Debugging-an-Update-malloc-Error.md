@@ -72,6 +72,8 @@ V> ?g
 
 The top 10 segments account for 2.1GB of the 3.8GB needed to run this update.  But what are they?
 
+( [`AdminTools displayMemoryStats` missing?](#admintools-displaymemorystats) )
+
 ## Which business objects do the containers belong to?
 
 This query will give you tips as to what properties the biggest containers belong to:
@@ -234,4 +236,27 @@ After:
   Session maximum:                 482,273,068
   Heap limit:                    2,684,354,560
   Total size of mapped segments    784,757,728
+```
+
+## AdminTools displayMemoryStats
+
+In case you don't have this method in your database:
+
+```
+AdminTools respondsTo: 'displayMemoryStats' . ifFalse: [ 
+  AdminTools define:'sessionAllocationHighWaterMark' toBePrimitive: 600 withControlValue: 1;
+  AdminTools define:'sessionAllocationResourceLimit' toBePrimitive: 600 withControlValue: 2;
+  AdminTools define:'sessionMappedAddressSpaceLevel' toBePrimitive: 600 withControlValue: 3;
+
+  AdminTools defineMethod: [|displayMemoryStats|
+    "  Current allocation level:    " print;
+    totalNetworkAllocation printWithCommasNL: 15.000000;
+    "  Session maximum:             " print;
+    sessionAllocationHighWaterMark printWithCommasNL: 15.000000;
+    "  Heap limit:                  " print;
+    sessionAllocationResourceLimit printWithCommasNL: 15.000000;
+    "  Total size of mapped segments" print;
+    sessionMappedAddressSpaceLevel printWithCommasNL: 15.000000;
+  ];
+];
 ```
